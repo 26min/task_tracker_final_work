@@ -1,8 +1,9 @@
-from django.test import TestCase
-from django.contrib.auth import get_user_model
-from rest_framework.test import APIClient
-from rest_framework import status
 from datetime import date
+
+from django.contrib.auth import get_user_model
+from django.test import TestCase
+from rest_framework import status
+from rest_framework.test import APIClient
 
 from .models import Employee, Task
 
@@ -18,7 +19,9 @@ class EmployeeModelTest(TestCase):
 
 class TaskModelTest(TestCase):
     def setUp(self):
-        self.employee = Employee.objects.create(full_name="Иван", position="Разработчик")
+        self.employee = Employee.objects.create(
+            full_name="Иван", position="Разработчик"
+        )
         self.task = Task.objects.create(
             title="Задача 1",
             assignee=self.employee,
@@ -38,7 +41,9 @@ class TaskViewSetTest(TestCase):
         self.client = APIClient()
         self.user = User.objects.create_user(username="test", password="123")
         self.client.force_authenticate(user=self.user)
-        self.employee = Employee.objects.create(full_name="Иван", position="Разработчик")
+        self.employee = Employee.objects.create(
+            full_name="Иван", position="Разработчик"
+        )
         self.task = Task.objects.create(
             title="Задача 1",
             assignee=self.employee,

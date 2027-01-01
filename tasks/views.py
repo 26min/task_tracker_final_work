@@ -1,7 +1,7 @@
 from rest_framework import viewsets
+from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
-from rest_framework.decorators import action
 
 from .models import Employee, Task
 from .serializers import EmployeeSerializer, TaskSerializer
@@ -25,11 +25,13 @@ class TaskViewSet(viewsets.ModelViewSet):
         result = []
         for emp in employees:
             active_tasks = emp.tasks.filter(status__in=["new", "in_progress"]).count()
-            result.append({
-                "employee": emp.full_name,
-                "position": emp.position,
-                "active_tasks": active_tasks,
-            })
+            result.append(
+                {
+                    "employee": emp.full_name,
+                    "position": emp.position,
+                    "active_tasks": active_tasks,
+                }
+            )
         result.sort(key=lambda x: x["active_tasks"], reverse=True)
         return Response(result)
 
@@ -39,9 +41,11 @@ class TaskViewSet(viewsets.ModelViewSet):
         important = []
         for task in Task.objects.filter(status="new"):
             if task.subtasks.filter(status="in_progress").exists():
-                important.append({
-                    "task": task.title,
-                    "deadline": task.deadline,
-                    "assignee": task.assignee.full_name if task.assignee else None,
-                })
+                important.append(
+                    {
+                        "task": task.title,
+                        "deadline": task.deadline,
+                        "assignee": task.assignee.full_name if task.assignee else None,
+                    }
+                )
         return Response(important)

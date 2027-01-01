@@ -11,6 +11,6 @@ import os
 
 from django.core.asgi import get_asgi_application
 
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'task_tracker_final_work.settings')
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "task_tracker_final_work.settings")
 
 application = get_asgi_application()
